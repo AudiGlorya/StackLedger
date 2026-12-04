@@ -393,7 +393,18 @@
     async function syncLiveFeed(forceRefresh = false) {
       const query = document.getElementById('role-query-input').value.trim() || 'software';
       setSyncState(true, `Searching "${query}"...`);
+const kenyaFallbackTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Africa/Nairobi',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false
+}).format(new Date()) + ' EAT';
 
+document.getElementById('last-sync-time').textContent = payload.synced_at || kenyaFallbackTime;
       try {
         const res = await fetch(`/api/live-feed?what=${encodeURIComponent(query)}&refresh=${forceRefresh ? '1' : '0'}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);

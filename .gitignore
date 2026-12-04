@@ -12,3 +12,4 @@ data/processed/*
 
 # Ignore Power BI temporary files
 *.pbix.lock
+data/live_feed_snapshot.json
